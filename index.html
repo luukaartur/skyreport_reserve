@@ -477,8 +477,8 @@
         <div class="form-group">
             <label>Тип цілі:</label>
             <div class="btn-group-toggle">
-                <button type="button" class="toggle-btn active" id="btn_u_shahed" onclick="setTargetType('use', 'Шахед')">Шахед</button>
-                <button type="button" class="toggle-btn" id="btn_u_gerbera" onclick="setTargetType('use', 'Гербера')">Гербера</button>
+                <button type="button" class="toggle-btn active" id="btn_u_shahed" onclick="setTargetType('use', 'БПЛА')">БПЛА</button>
+                <button type="button" class="toggle-btn" id="btn_u_gerbera" onclick="setTargetType('use', 'Реакт. БПЛА')">Реакт. БПЛА</button>
                 <button type="button" class="toggle-btn" id="btn_u_rocket" onclick="setTargetType('use', 'Ракета')">Ракета</button>
             </div>
         </div>
@@ -513,8 +513,8 @@
         <div class="form-group">
             <label>Тип цілі:</label>
             <div class="btn-group-toggle">
-                <button type="button" class="toggle-btn active" id="btn_fl_shahed" onclick="setTargetType('flight', 'Шахед')">Шахед</button>
-                <button type="button" class="toggle-btn" id="btn_fl_gerbera" onclick="setTargetType('flight', 'Гербера')">Гербера</button>
+                <button type="button" class="toggle-btn active" id="btn_fl_shahed" onclick="setTargetType('flight', 'БПЛА')">БПЛА</button>
+                <button type="button" class="toggle-btn" id="btn_fl_gerbera" onclick="setTargetType('flight', 'Реакт. БПЛА')">Реакт. БПЛА</button>
                 <button type="button" class="toggle-btn" id="btn_fl_rocket" onclick="setTargetType('flight', 'Ракета')">Ракета</button>
             </div>
         </div>
@@ -634,8 +634,8 @@
 <div class="toast" id="toast">Скопійовано!</div>
 
 <script>
-    let selectedUseType = "Шахед";
-    let selectedFlightType = "Шахед";
+    let selectedUseType = "БПЛА";
+    let selectedFlightType = "БПЛА";
     let selectedOtherType = "Вибух";
 
     // Змінні для модального вікна
@@ -910,11 +910,11 @@
         if (branch === 'use') {
             selectedUseType = typeName;
             document.querySelectorAll('#branch_use .btn-group-toggle')[1].querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(`btn_u_${typeName === 'Шахед' ? 'shahed' : typeName === 'Гербера' ? 'gerbera' : 'rocket'}`).classList.add('active');
+            document.getElementById(`btn_u_${typeName === 'БПЛА' ? 'shahed' : typeName === 'Реакт. БПЛА' ? 'gerbera' : 'rocket'}`).classList.add('active');
         } else {
             selectedFlightType = typeName;
             document.querySelectorAll('#branch_flight .toggle-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(`btn_fl_${typeName === 'Шахед' ? 'shahed' : typeName === 'Гербера' ? 'gerbera' : 'rocket'}`).classList.add('active');
+            document.getElementById(`btn_fl_${typeName === 'БПЛА' ? 'shahed' : typeName === 'Реакт. БПЛА' ? 'gerbera' : 'rocket'}`).classList.add('active');
         }
     }
 
@@ -1220,7 +1220,7 @@
         isNotDestroyedModalFilled = false;
         document.getElementById('not_destroyed_modal').style.display = 'none';
 
-        setTargetType('use', 'Шахед');
+        setTargetType('use', 'БПЛА');
         document.getElementById('u_height').value = '';
         document.getElementById('u_azi').value = '';
         document.getElementById('u_dist').value = '';
@@ -1230,7 +1230,7 @@
         document.getElementById('fl_result').value = 'Виявлено';
         document.getElementById('fl_acous').checked = true;
         document.getElementById('fl_vis').checked = false;
-        setTargetType('flight', 'Шахед');
+        setTargetType('flight', 'БПЛА');
         document.getElementById('fl_azi').value = '';
         document.getElementById('fl_dist').value = '';
         document.getElementById('fl_course').value = '';
